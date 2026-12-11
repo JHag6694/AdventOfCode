@@ -1,16 +1,18 @@
-#
+# %% Initialization and input parsing
 import os
 
 def log(text):
     print(text)
 
-
-# __file__
-# os.path.basename()
-dataFile = os.getcwd()+"\\2021\\p02-input.txt"
+# Determine repository path and input file location - Cf. diff Python <> Jupyter notebook
+repositoryPath=os.getcwd()
+if not repositoryPath.endswith("2021"):
+    repositoryPath += "\\2021"
+dataFile = repositoryPath + "\\p01-input.txt"
 
 f = open(dataFile, "r")
 
+# %% Stage 1 :
 x_pos = 0
 y_depth = 0
 for line in f:
@@ -24,7 +26,7 @@ for line in f:
 log("x_pos={}; depth={}; prod={}".format(x_pos, y_depth, x_pos*y_depth))
 # Expected : 1762050
 
-# Part 2
+# %% Stage 2 :
 x_pos = 0
 y_depth = 0
 z_aim = 0
